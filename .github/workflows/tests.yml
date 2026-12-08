@@ -1,0 +1,15 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # Les tests n'ont besoin que de numpy et scikit-learn (pour utils.py).
+      - run: pip install numpy scikit-learn pytest
+      - run: python -m pytest

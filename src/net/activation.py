@@ -76,8 +76,9 @@ class Softmax(Module):
         pass  # pas de paramètres → rien à faire
 
     def backward_delta(self, input, delta):
-        # dérivée de softmax : sigma(x)(1 - sigma(x))
-        return delta * self._output * (1 - self._output)
+        # dérivée de softmax (jacobienne complète) : s * (delta - somme(delta * s))
+        s = self._output
+        return s * (delta - np.sum(delta * s, axis=1, keepdims=True))
 
     def update_parameters(self, learning_rate):
         pass  # pas de paramètres → rien à faire

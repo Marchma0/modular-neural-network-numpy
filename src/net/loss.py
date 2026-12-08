@@ -37,4 +37,4 @@ class BCELoss(Loss) :
         return - (y * np.log( yhat + 1e-20) + (1 - y) * np.log(1 - yhat + 1e-20))
     
     def backward(self, y, yhat):
-        return ((1-y ) / (1 - yhat + 1e-20)) - (y / yhat + 1e-20)
+        return ((1-y ) / (1 - yhat + 1e-20)) - (y / (yhat + 1e-20))
